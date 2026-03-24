@@ -1,0 +1,98 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.leftPane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.tabBar {
+  display: flex;
+  gap: 0;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text3);
+  font-size: 12px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.tab:hover { color: var(--text2); background: var(--bg3); }
+.tabActive { color: var(--accent); border-bottom-color: var(--accent); background: var(--bg2); }
+
+.tabIcon { font-size: 14px; }
+
+.tabContent {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.tabPane {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+.tabVisible { display: flex; flex-direction: column; }
+
+.chatArea {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  transition: width 0.25s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.chatOpen { width: 400px; }
+.chatClosed { width: 40px; }
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+}
+.errorIcon { font-size: 32px; color: var(--orange); }
+.errorText { color: var(--text2); text-align: center; max-width: 380px; line-height: 1.6; font-size: 13px; }
+.retryBtn {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+.retryBtn:hover { border-color: var(--accent); color: var(--accent); }

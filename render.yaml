@@ -1,0 +1,32 @@
+services:
+  # ── Backend (Express + SQLite) ──────────────────────────────────────────────
+  - type: web
+    name: sap-o2c-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: GROQ_API_KEY
+        sync: false          # You must set this in the Render dashboard
+      - key: FRONTEND_URL
+        value: "*"           # Update to your Vercel URL after first deploy
+
+  # ── Frontend (React/Vite → static site) ────────────────────────────────────
+  - type: web
+    name: sap-o2c-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # Set to https://sap-o2c-backend.onrender.com (your backend URL)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
